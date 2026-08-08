@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <title>Login - Car Rental Website</title>
+  <link rel="stylesheet" th:href="@{/assets/css/login.css}" />
+</head>
+<body>
+  <div class="center">
+    <h1>Login</h1>
+
+    <form method="post" th:action="@{/login}">
+      <div class="txt_field">
+        <input type="text" name="email" required="required" />
+        <span></span>
+        <label>Email ID</label>
+      </div>
+      <div class="txt_field">
+        <input type="password" name="password" required="required" />
+        <span></span>
+        <label>Password</label>
+      </div>
+      <input type="submit" value="Login" />
+      <p style="color: red;" th:if="${error}" th:text="${error}">Error</p>
+      <p style="color: green;" th:if="${message}" th:text="${message}">Message</p>
+      <div class="signup_link">
+        Not a member? <a th:href="@{/signup}">Signup</a><br />
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('About Us - Car Rental Website')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>About Us</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="services">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12" style="padding: 40px 0;">
+          
+          <h2>About Car Rent.com</h2>
+          <p>Car Rent.com is a car rental platform offering a wide network of vehicles across
+          Bhubaneswar and beyond. We aim to make renting a car as simple as a few clicks &mdash;
+          pick your car, choose your dates, and drive.</p>
+          <p>This project was originally built as a student training project using raw JSP and
+          JDBC, and has since been rebuilt on Spring Boot with proper authentication, JPA-backed
+          persistence, and a dedicated admin console.</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Contact Us - Car Rental Website')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>Contact Us</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="services">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12" style="padding: 40px 0;">
+          
+          <p>Reach us at <a href="mailto:rentcar@company.com">rentcar@company.com</a> or call
+          123-456-7890. You can also use the contact form in the footer below.</p>
+
+          <h4>Our Location</h4>
+          <p>Bhubaneswar, Odisha, India</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

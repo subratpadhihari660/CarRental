@@ -1,0 +1,48 @@
+<!doctype html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+  <head
+    th:replace="~{fragments/head :: head('Our Team - Car Rental Website')}"
+  ></head>
+  <body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="page-heading header-text">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <h1>Our Team</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12" style="padding: 40px 0">
+            <div class="row">
+              <div
+                class="col-md-4 offset-md-4"
+                style="text-align: center; padding: 20px"
+              >
+                <img
+                  th:src="@{/assets/images/team-image-1-646x680.jpg}"
+                  alt=""
+                  style="max-width: 100%; border-radius: 8px"
+                />
+                <h4>Subrat Padhihari</h4>
+                <p>Bhubaneswar, Odisha</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+  </body>
+</html>

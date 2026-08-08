@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" th:href="@{/assets/css/login.css}" />
+  <title>Car Rental Website</title>
+</head>
+<body>
+  <div class="center" style="width: 60%;">
+    <h1>Booking Successful</h1>
+    <div style="padding: 40px; color: rgb(70, 70, 70);" th:if="${booking != null}">
+      <div style="float: left;">
+        Name <br/>
+        E-Mail <br/>
+        Phone No <br/><br/>
+        Car <br/>
+        Date of Booking <br/>
+        Location <br/>
+        Duration <br/>
+      </div>
+      <div style="color: black; font-weight: bold; transform: translate(10%);">
+        <em>
+          <span th:text="${booking.name}">Name</span><br/>
+          <span th:text="${booking.email}">Email</span><br/>
+          <span th:text="${booking.phoneNo}">Phone</span><br/><br/>
+          <span th:text="${booking.car}">Car</span><br/>
+          <span th:text="${#temporals.format(booking.dateTime, 'dd MMM yyyy, HH:mm')}">Date</span><br/>
+          <span th:text="${booking.pickupLoc}">Pickup</span><br/>
+          <span th:text="${booking.pickupDate} + ' to ' + ${booking.returnDate}">Duration</span><br/><br/>
+        </em>
+      </div>
+      <div style="clear: both;"></div>
+    </div>
+    <p th:if="${booking == null}">We couldn't find that booking, but if you just booked, check your account page.</p>
+    <a th:href="@{/}" class="filled-button">Home</a>
+    &nbsp;
+    <a th:href="@{/account}" class="filled-button">View My Bookings</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Admin Dashboard - Car Rental Website')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>Admin Dashboard</h1>
+          <span sec:authentication="name">admin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding: 30px 0;">
+    <div style="margin-bottom:20px;">
+      <a th:href="@{/admin/bookings}" class="btn btn-primary">Manage Bookings</a>
+      <a th:href="@{/admin/users}" class="btn btn-primary">Manage Users</a>
+      <a th:href="@{/account}" class="btn btn-secondary">My Bookings View</a>
+    </div>
+
+    <div class="row" style="text-align:center;">
+      <div class="col-md-3">
+        <div style="border:1px solid #ccc;border-radius:8px;padding:20px;">
+          <h2 th:text="${totalBookings}">0</h2>
+          <p>Total Bookings</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div style="border:1px solid #ccc;border-radius:8px;padding:20px;">
+          <h2 th:text="${activeBookings}">0</h2>
+          <p>Active Bookings</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div style="border:1px solid #ccc;border-radius:8px;padding:20px;">
+          <h2 th:text="${cancelledBookings}">0</h2>
+          <p>Cancelled Bookings</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div style="border:1px solid #ccc;border-radius:8px;padding:20px;">
+          <h2 th:text="${totalUsers}">0</h2>
+          <p>Registered Users</p>
+        </div>
+      </div>
+    </div>
+
+    <br/>
+    <h3>Recent Bookings</h3>
+    <table style="width:100%;border-collapse:collapse;">
+      <tr style="background:#f5f5f5;">
+        <th style="border:1px solid #ccc;padding:8px;">ID</th>
+        <th style="border:1px solid #ccc;padding:8px;">Name</th>
+        <th style="border:1px solid #ccc;padding:8px;">Car</th>
+        <th style="border:1px solid #ccc;padding:8px;">Status</th>
+      </tr>
+      <tr th:each="b : ${recentBookings}">
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.id}">1</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.name}">Name</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.car}">Car</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.status}">Status</td>
+      </tr>
+    </table>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

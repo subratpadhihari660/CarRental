@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Manage Users - Admin')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12"><h1>Manage Users</h1></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding:30px 0;">
+    <a th:href="@{/admin/dashboard}" class="btn btn-secondary" style="margin-bottom:15px;display:inline-block;">&larr; Back to Dashboard</a>
+
+    <p style="color:red;" th:if="${param.error != null and param.error[0] == 'cannotDeleteLastAdmin'}">
+      Cannot delete the last remaining admin account.
+    </p>
+
+    <table style="width:100%;border-collapse:collapse;">
+      <tr style="background:#f5f5f5;">
+        <th style="border:1px solid #ccc;padding:8px;">ID</th>
+        <th style="border:1px solid #ccc;padding:8px;">Full Name</th>
+        <th style="border:1px solid #ccc;padding:8px;">Email</th>
+        <th style="border:1px solid #ccc;padding:8px;">Address</th>
+        <th style="border:1px solid #ccc;padding:8px;">Pincode</th>
+        <th style="border:1px solid #ccc;padding:8px;">Role</th>
+        <th style="border:1px solid #ccc;padding:8px;">Actions</th>
+      </tr>
+      <tr th:each="u : ${users}">
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${u.id}">1</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${u.fullname}">Name</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${u.email}">Email</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${u.address}">Address</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${u.pincode}">Pincode</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${u.role == 'ROLE_ADMIN'} ? 'Admin' : 'User'">Role</td>
+        <td style="border:1px solid #ccc;padding:8px;">
+          <form th:action="@{'/admin/users/' + ${u.id} + '/delete'}" method="post" style="display:inline;"
+                onsubmit="return confirm('Delete this user account?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

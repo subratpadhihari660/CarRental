@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <title>Signup - Car Rental Website</title>
+  <link rel="stylesheet" th:href="@{/assets/css/login.css}" />
+</head>
+<body>
+  <div class="center">
+    <h1>SignUp</h1>
+    <form method="post" th:action="@{/signup}">
+      <div class="txt_field">
+        <input type="text" name="name" oninput="this.value = this.value.replace(/[^A-z ]/g, '');" required="required" />
+        <span></span>
+        <label>Full Name</label>
+      </div>
+      <div class="txt_field">
+        <input type="email" name="email" required="required" />
+        <span></span>
+        <label>Email ID</label>
+      </div>
+      <div class="txt_field">
+        <input type="password" name="password" required="required" />
+        <span></span>
+        <label>Password</label>
+      </div>
+      <div class="txt_field">
+        <input type="password" id="confirmPassword" required="required" />
+        <span></span>
+        <label>Confirm Password</label>
+      </div>
+      <div class="txt_field">
+        <input type="text" name="address" required="required" />
+        <span></span>
+        <label>Address</label>
+      </div>
+      <div class="txt_field">
+        <input type="text" name="pincode" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required="required" />
+        <span></span>
+        <label>Pincode</label>
+      </div>
+
+      <input type="submit" value="Signup" />
+      <p style="color: red;" th:if="${error}" th:text="${error}">Error</p>
+      <div class="signup_link">
+        Already a member? <a th:href="@{/login}">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.querySelector('form').addEventListener('submit', function (e) {
+      var password = document.querySelector('input[name="password"]').value;
+      var confirm = document.getElementById('confirmPassword').value;
+      if (password !== confirm) {
+        alert('Passwords do not match.');
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

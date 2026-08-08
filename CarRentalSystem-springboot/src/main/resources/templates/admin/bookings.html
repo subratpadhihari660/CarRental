@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Manage Bookings - Admin')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12"><h1>Manage Bookings</h1></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding:30px 0;">
+    <a th:href="@{/admin/dashboard}" class="btn btn-secondary" style="margin-bottom:15px;display:inline-block;">&larr; Back to Dashboard</a>
+    <table style="width:100%;border-collapse:collapse;">
+      <tr style="background:#f5f5f5;">
+        <th style="border:1px solid #ccc;padding:8px;">ID</th>
+        <th style="border:1px solid #ccc;padding:8px;">Date</th>
+        <th style="border:1px solid #ccc;padding:8px;">Car</th>
+        <th style="border:1px solid #ccc;padding:8px;">Pick-up</th>
+        <th style="border:1px solid #ccc;padding:8px;">Return</th>
+        <th style="border:1px solid #ccc;padding:8px;">Duration</th>
+        <th style="border:1px solid #ccc;padding:8px;">Customer</th>
+        <th style="border:1px solid #ccc;padding:8px;">Email</th>
+        <th style="border:1px solid #ccc;padding:8px;">Phone</th>
+        <th style="border:1px solid #ccc;padding:8px;">Status</th>
+        <th style="border:1px solid #ccc;padding:8px;">Actions</th>
+      </tr>
+      <tr th:each="b : ${bookings}" th:style="${b.status == 'cancelled'} ? 'background-color:#ff6363;' : ''">
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.id}">1</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${#temporals.format(b.dateTime, 'dd MMM yyyy')}">Date</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.car}">Car</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.pickupLoc}">Pickup</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.returnLoc}">Return</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.pickupDate} + ' to ' + ${b.returnDate}">Duration</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.name}">Name</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.email}">Email</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.phoneNo}">Phone</td>
+        <td style="border:1px solid #ccc;padding:8px;" th:text="${b.status}">Status</td>
+        <td style="border:1px solid #ccc;padding:8px;white-space:nowrap;">
+          <a th:href="@{'/booking/edit/' + ${b.id}}" class="btn btn-sm btn-primary">Edit</a>
+          <form th:if="${b.status != 'cancelled'}" th:action="@{'/booking/cancel/' + ${b.id}}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-warning">Cancel</button>
+          </form>
+          <form th:action="@{'/admin/bookings/' + ${b.id} + '/delete'}" method="post" style="display:inline;"
+                onsubmit="return confirm('Permanently delete this booking?');">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Book Now - Car Rental Website')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>Book Now</h1>
+          <span>exclusive offer for you</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="services">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4" th:each="car : ${cars}">
+          <div class="service-item">
+            <img th:src="@{'/assets/images/' + ${car.image}}" alt="" />
+            <div class="down-content">
+              <h4 th:text="${car.name}">Car Name</h4>
+              <div style="margin-bottom:10px;">
+                <span th:text="${car.pricePerDay} + '/Day'">Price</span>
+                <sub>&nbsp;<s th:text="${car.strikePricePerDay} + '/day'">Strike price</s></sub>
+              </div>
+              <p>Applicable on bookings with minimum duration of 3 days<br />
+                Not applicable on bookings where fuel is included<br />
+                Applicable on Rental bookings only</p>
+              <a href="#" data-toggle="modal" data-target="#bookModal" class="filled-button"
+                 th:attr="onclick=|document.getElementById('car_name').value = '${car.name}'|">Book Now</a>
+            </div>
+          </div>
+          <br />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookModal" tabindex="-1" role="dialog" aria-hidden="true" style="margin-top: 70px;">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <form th:action="@{/book}" method="post">
+          <div class="modal-header">
+            <h5 class="modal-title">Book Now</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="text" class="form-control" placeholder="Pick-up location" name="pickup" required="required" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="text" class="form-control" placeholder="Return location" name="return" required="required" />
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="date" class="form-control" name="pickupdate" required="required" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="date" class="form-control" name="returndate" required="required" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Enter full name" name="name"
+                     th:value="${#authentication != null and #authentication.principal != 'anonymousUser'} ? ${#authentication.principal.fullname} : ''"
+                     required="required" />
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="text" class="form-control" placeholder="Enter email address" name="email"
+                         th:value="${#authentication != null and #authentication.principal != 'anonymousUser'} ? ${#authentication.name} : ''"
+                         required="required" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="text" class="form-control" placeholder="Enter phone" name="phone" id="myText" required="required" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <input type="hidden" name="car_name" id="car_name" />
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <input type="submit" class="btn btn-primary" value="Book Now" />
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

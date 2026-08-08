@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('My Account - Car Rental Website')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+
+  <div class="page-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h1 th:text="${fullname}">Name</h1>
+          <h4 th:text="${email}">Email</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 5px 20px;">
+    <a th:href="@{/fleet}" class="btn btn-primary">Book Another Car</a>
+    <a th:if="${isAdmin}" th:href="@{/admin/dashboard}" class="btn btn-primary">Go to Admin Panel</a>
+  </div>
+
+  <div class="section-heading">
+    <h2>Booking <em th:text="${isAdmin} ? 'History (All Users)' : 'History'">History</em></h2>
+    <br />
+    <style>
+      table { width: 92%; margin: 0 auto; border-collapse: collapse; }
+      table, th, td { border: 1px solid #ccc; padding: 8px; }
+      th { background: #f5f5f5; }
+    </style>
+
+    <table th:if="${!bookings.isEmpty()}">
+      <tr>
+        <th>Booking ID</th>
+        <th>Date</th>
+        <th>Car</th>
+        <th>Pick-Up Location</th>
+        <th>Return Location</th>
+        <th>Duration</th>
+        <th>Name</th>
+        <th>Phone No</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+      <tr th:each="b : ${bookings}" th:style="${b.status == 'cancelled'} ? 'background-color:#ff6363;' : ''">
+        <td th:text="${b.id}">1</td>
+        <td th:text="${#temporals.format(b.dateTime, 'dd MMM yyyy')}">Date</td>
+        <td th:text="${b.car}">Car</td>
+        <td th:text="${b.pickupLoc}">Pickup</td>
+        <td th:text="${b.returnLoc}">Return</td>
+        <td th:text="${b.pickupDate} + ' to ' + ${b.returnDate}">Duration</td>
+        <td th:text="${b.name}">Name</td>
+        <td th:text="${b.phoneNo}">Phone</td>
+        <td th:text="${b.status}">Status</td>
+        <td>
+          <a th:href="@{'/booking/edit/' + ${b.id}}" class="btn btn-sm btn-primary" style="margin-bottom:4px;display:inline-block;">Edit</a>
+          <form th:if="${b.status != 'cancelled'}" th:action="@{'/booking/cancel/' + ${b.id}}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+    <p th:if="${bookings.isEmpty()}" style="text-align:center;">No bookings yet. <a th:href="@{/fleet}">Book a car now</a>.</p>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
